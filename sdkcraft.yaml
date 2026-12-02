@@ -14,18 +14,22 @@ parts:
     plugin: nil
     override-pull: |
       craftctl set version="1.0"
-  skills:
+  toolkit:
     plugin: dump
-    source: skills/
-    organize:
-      "*": skills/
-  agents:
-    plugin: dump
-    source: agents/
-    organize:
-      "*": agents/
-  opencode-config:
-    plugin: dump
-    source: opencode/
-    organize:
-      "*": opencode/
+    source: https://github.com/canonical/inference-snaps.git
+    source-type: git
+    source-commit: ad6c60cfb128d83d0c2ea966a4679bfe8f36fa7b
+    source-subdir: .agents
+    stage:
+      - .opencode
+      - opencode.json
+    prime:
+      - .opencode
+      - opencode.json
+    override-build: |
+      mkdir -p "$CRAFT_PART_INSTALL/.opencode/skills" "$CRAFT_PART_INSTALL/.opencode/agents"
+      cp -a "$CRAFT_PART_SRC/.agents/skills/." "$CRAFT_PART_INSTALL/.opencode/skills/"
+      for agent in "$CRAFT_PART_SRC"/.agents/agents/*.md; do
+        sed '1a mode: subagent' "$agent" > "$CRAFT_PART_INSTALL/.opencode/agents/$(basename "$agent")"
+      done
+      printf '{\n  "$schema": "https://opencode.ai/config.json"\n}\n' > "$CRAFT_PART_INSTALL/opencode.json"
