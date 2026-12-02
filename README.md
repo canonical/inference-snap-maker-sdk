@@ -1,23 +1,15 @@
 # Inference Snap Maker SDK for Workshop
 
-This SDK provides inference snap authoring and validation skills for Workshop environments, together with the OpenCode CLI.
+This SDK packages the skills and agents from the
+[`inference-snaps` repository's `.agents` directory](https://github.com/canonical/inference-snaps/tree/ad6c60cfb128d83d0c2ea966a4679bfe8f36fa7b/.agents).
+The source revision is pinned in [`sdkcraft.yaml`](./sdkcraft.yaml).
 
-## Skills
-The SDK includes the following skills:
-- `inference-snap-pipeline` — orchestrates the below skills in a sequential
-- `inference-snap-structure` — scaffolds the snap structure and files
-- `github-workflows` — creates GitHub workflows for CI/CD
-- `inference-snap-static-checks` — performs static checks on the snap structure and files
-- `inference-snap-build-and-test` — builds the snap and runs smoke tests
+The SDK configures OpenCode to use them from the workshop project directory:
+skills and agents are copied to `/project/.opencode/`, and an
+`/project/opencode.json` is created if no project configuration exists.
+Existing files are not overwritten on refresh.
 
-## Agents
-The SDK includes the following specialized agents, each of them defines input and output for a specific stage of the inference snap workflow:
-- `inference-snap-structure-stage` — coupled with the `inference-snap-structure` skill
-- `inference-snap-github-workflows-stage` — coupled with the `github-workflows` skill
-- `inference-snap-static-checks-stage` — coupled with the `inference-snap-static-checks` skill
-- `inference-snap-build-and-test-stage` — coupled with the `inference-snap-build-and-test` skill
-
-Both agents and skills are installed in /home/workshop/.agents directory by the hook `setup-project` and are available in the OpenCode TUI.
+OpenCode itself must be installed separately through `workshop.yaml`.
 
 ## How to use the SDK in a Workshop to pack a new snap
 

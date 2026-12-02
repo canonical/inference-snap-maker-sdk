@@ -1,0 +1,8 @@
+#!/usr/bin/bash
+set -euo pipefail
+
+mkdir -p /project/.opencode
+cp -an "$SDK/.opencode/." /project/.opencode/
+if [[ ! -e /project/opencode.json && ! -e /project/opencode.jsonc ]]; then
+    cp -n "$SDK/opencode.json" /project/opencode.json
+fi
