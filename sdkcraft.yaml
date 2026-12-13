@@ -22,10 +22,8 @@ parts:
     source-subdir: .agents
     stage:
       - .opencode
-      - opencode.json
     prime:
       - .opencode
-      - opencode.json
     override-build: |
       mkdir -p "$CRAFT_PART_INSTALL/.opencode/skills" "$CRAFT_PART_INSTALL/.opencode/agents"
       cp -a "$CRAFT_PART_SRC/.agents/skills/." "$CRAFT_PART_INSTALL/.opencode/skills/"
