@@ -1,3 +1,31 @@
 #!/usr/bin/bash
+set -euo pipefail
 
-sudo snap install snapcraft --classic
+snap install snapcraft --classic
+
+_config="/etc/opencode/opencode.json"
+_instruction="/etc/opencode/instructions/workshop-snap-instructions.md"
+
+install -D -m644 \
+    "$SDK/workshop-snap-instructions.md" \
+    "$_instruction"
+
+_tmp=$(mktemp "${_config}.XXXXXX")
+trap 'rm -f "$_tmp"' EXIT
+
+jq --arg instruction "$_instruction" '
+    .instructions = (
+        (.instructions // [])
+        | if type != "array" then
+            error("instructions must be an array")
+          elif index($instruction) == null then
+            . + [$instruction]
+          else
+            .
+          end
+    )
+' "$_config" > "$_tmp"
+
+chmod --reference="$_config" "$_tmp"
+chown --reference="$_config" "$_tmp"
+mv "$_tmp" "$_config"
