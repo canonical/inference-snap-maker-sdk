@@ -27,6 +27,7 @@ parts:
     override-build: |
       mkdir -p "$CRAFT_PART_INSTALL/.opencode/skills" "$CRAFT_PART_INSTALL/.opencode/agents"
       cp -a "$CRAFT_PART_SRC/.agents/skills/." "$CRAFT_PART_INSTALL/.opencode/skills/"
+      cp -a "$CRAFT_PART_SRC"/.agents/agents/*.md "$CRAFT_PART_INSTALL/.opencode/agents/"
 
   workshop-snap-build-instructions:
     plugin: dump
