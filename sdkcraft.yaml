@@ -18,7 +18,7 @@ parts:
     plugin: dump
     source: https://github.com/canonical/inference-snaps.git
     source-type: git
-    source-branch: IENG-2797-move-skills-agents
+    source-branch: main
     source-subdir: .agents
     stage:
       - .opencode
