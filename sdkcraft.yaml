@@ -29,7 +29,7 @@ parts:
       cp -a "$CRAFT_PART_SRC/.agents/skills/." "$CRAFT_PART_INSTALL/.opencode/skills/"
       cp -a "$CRAFT_PART_SRC"/.agents/agents/*.md "$CRAFT_PART_INSTALL/.opencode/agents/"
 
-  workshop-snap-build-instructions:
+  workshop-snap-instructions:
     plugin: dump
     source: workshop-snap-instructions.md
     source-type: file
