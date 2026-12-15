@@ -14,18 +14,22 @@ parts:
     plugin: nil
     override-pull: |
       craftctl set version="1.0"
-  skills:
+  toolkit:
     plugin: dump
-    source: skills/
-    organize:
-      "*": skills/
-  agents:
+    source: https://github.com/canonical/inference-snaps.git
+    source-type: git
+    source-branch: main
+    source-subdir: .agents
+    stage:
+      - .opencode
+    prime:
+      - .opencode
+    override-build: |
+      mkdir -p "$CRAFT_PART_INSTALL/.opencode/skills" "$CRAFT_PART_INSTALL/.opencode/agents"
+      cp -a "$CRAFT_PART_SRC/.agents/skills/." "$CRAFT_PART_INSTALL/.opencode/skills/"
+      cp -a "$CRAFT_PART_SRC"/.agents/agents/*.md "$CRAFT_PART_INSTALL/.opencode/agents/"
+
+  workshop-snap-instructions:
     plugin: dump
-    source: agents/
-    organize:
-      "*": agents/
-  opencode-config:
-    plugin: dump
-    source: opencode/
-    organize:
-      "*": opencode/
+    source: workshop-snap-instructions.md
+    source-type: file
