@@ -15,4 +15,5 @@ Use `sudo snap install <snap-file> <snap-components> --dangerous` to install the
 
 ## Cleanup
 
-Once all operations have been completed, and any agentic workflow has terminated, remove any temporary files or directories generated during the build and installation processes to clean up the Workshop container environment.
+Once all operations have been completed, and any agentic workflow has terminated, remove any temporary files or directories generated during the destructive `build and installation processes to clean up the Workshop container environment.
+Snap artifacts generated during the build process, namely the `.snap` and `.comp` files should not be removed as they may be required for future installations or debugging purposes.
