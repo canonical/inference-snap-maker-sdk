@@ -19,6 +19,23 @@ OpenCode itself must be installed separately through `workshop.yaml`.
 - Modify the Makefile to download the desired models.
 - Modify the README.md by compiling the required inputs listed in the YAML frontmatter at the top of the file (between the `---` markers).
 
+### 2. Configure the workshop environment
+
+Workshop container can access the full LXC storage pool, so ensure that enough storage space is available before proceeding with snap packaging.
+By default it comes with 50Gb of storage. More storage may be needed, you can adjust the pool in the following way:
+
+```bash
+lxc storage set workshop size=<N>GiB
+```
+
+You can check the current storage size with:
+
+```bash
+lxc storage show workshop
+```
+
+For reference and more information, see the [LXD documentation](https://canonical.com/lxd/docs/latest/howto/storage_pools/#resize-a-storage-pool) and [Workshop storage pool and drivers](https://ubuntu.com/workshop/docs/reference/workshops/)
+
 ### 3. Start a workshop with this SDK
 
 ```bash

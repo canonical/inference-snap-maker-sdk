@@ -27,9 +27,6 @@ parts:
     override-build: |
       mkdir -p "$CRAFT_PART_INSTALL/.opencode/skills" "$CRAFT_PART_INSTALL/.opencode/agents"
       cp -a "$CRAFT_PART_SRC/.agents/skills/." "$CRAFT_PART_INSTALL/.opencode/skills/"
-      for agent in "$CRAFT_PART_SRC"/.agents/agents/*.md; do
-        sed '1a mode: subagent' "$agent" > "$CRAFT_PART_INSTALL/.opencode/agents/$(basename "$agent")"
-      done
 
   workshop-snap-build-instructions:
     plugin: dump
